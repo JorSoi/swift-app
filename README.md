@@ -67,7 +67,7 @@ This README serves as your primary documentation. **Fill out each section carefu
 
 ### Short Self Introduction
 
-> TODO — Replace this with a short 1–2 sentence introduction about yourself (name, what you study, one fun fact or interest).
+Hey this is Jorim! I'm 25 years old Master student currently in my third semester. I've joined this course to learn more how it is to build a real product together with a team since this is a great skill to have for the future! :)
 
 ### Problem Statement (max. 500 words)
 
