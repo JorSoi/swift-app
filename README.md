@@ -181,8 +181,9 @@ Each subsection below must include:
 
 | Term | Definition |
 | ---- | ---------- |
-| *example:* Transaction | A record of money moving out of an account in exchange for a product or service. |
-| ... | ... |
+| User | The account that the application is associated with. Allows creation of alarms and friends |
+| Friend | Represents the person that the application will notify if a user decides to snooze their alarm |
+| Alarm | Represents one of the many alarms which a user can set up. Can be created and configured to trigger at any given time of the day |
 
 #### Analysis Object Model
 
