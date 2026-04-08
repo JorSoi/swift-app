@@ -9,6 +9,7 @@ packages:
 fileGroups:
   - project.yml
   - README.md
+  - diagrams
 
 targets:
   SocialAlarm:  # TODO: Adjust Name
