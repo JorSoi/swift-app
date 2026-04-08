@@ -71,15 +71,20 @@ Hey this is Jorim! I'm 25 years old Master student currently in my third semeste
 
 ### Problem Statement (max. 500 words)
 
-> TODO: Add your problem statement here.
+As a student, it is often quite difficult to get up in the morning. Too much partying, too little sleep, or simply annoying deadlines keep you hiding under the covers. This is a challenging situation that often causes procrastination at the expense of one's own future. Since the German economy is dwindling and young people supposedly don't work hard enough anyway, there must be a change!
+
+As a student myself, I know the secret key that drives every student out of bed in the morning: annoying alarms. The problem with these is that it is too easy to snooze and find yourself waking up to the next alarm an hour later. To prevent this, I need an application that puts severe social pressure on me so I never second-guess my alarms again.
+
 
 ### Requirements
 
 #### Functional Requirements (User Stories)
 
-> TODO: List the user stories that your app fulfills. These should be added to the GitLab product backlog as issues. Discuss and refine them with your tutor.
-
-- As a [user], I want to [action] so that [goal].
+- As a user, I want to set an alarm so that I can timely wake up in the morning.
+- As a user, I want to be able to stop the alarm so that I can get up right away. 
+- As a user, I want to be able to snooze the alarm so that I can sleep another 10 minutes.
+- As a user, I want to add and persist contact information (emails) of my friends to the app to have a set of people the app will contact once I decide to snooze.
+- As a user, I want to automatically send out notifications to all stored friends when I decide to snooze my alarm in the morning.
 
 **Example** (for an Expense Tracking App): As a [student], I want to [see all my monthly transactions] so that [I can make better financial decisions].
 

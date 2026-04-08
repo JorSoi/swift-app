@@ -6,7 +6,7 @@
 import SwiftUI
 
 @main
-struct IntrocourseAppApp: App {
+struct SocialAlarmApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
