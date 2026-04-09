@@ -80,11 +80,14 @@ As a student myself, I know the secret key that drives every student out of bed 
 
 #### Functional Requirements (User Stories)
 
-- As a user, I want to set an alarm so that I can timely wake up in the morning.
-- As a user, I want to be able to stop the alarm so that I can get up right away. 
-- As a user, I want to be able to snooze the alarm so that I can sleep another 10 minutes.
-- As a user, I want to add and persist contact information (emails) of my friends to the app to have a set of people the app will contact once I decide to snooze.
-- As a user, I want to automatically send out notifications to all stored friends when I decide to snooze my alarm in the morning.
+- As a user, I want to view all the alarms which I have already created. If I haven't created one yet, I want to see an empty screen with a small hint where I can start creating one.
+- As a user I want to be able to configure my created alarms by either activating them, deactivating, deleting them or creating them.
+- As a User I want to persist my alarms so that I dont have to recreate them on app reloads.
+- As a user I want active alarms to trigger at the specified time to wake up and either stop or snooze it.
+- As a user I want to notify all my persisted friends that I have pressed the snooze button whenever I snooze the alarm.
+- As a user I want to add friends so that the app sends a notification to each once I snooze the alarm.
+- As a User I want to delete friends so that they dont receive notifications anymore when I snooze my alarm.
+- As a User, I want to persist my friends so that i dont have to recreate them on app reload. 
 
 **Example** (for an Expense Tracking App): As a [student], I want to [see all my monthly transactions] so that [I can make better financial decisions].
 
