@@ -1,0 +1,152 @@
+{
+  "id": "a27f1db3-7707-4174-8a92-6f9d1d0291a7",
+  "version": "4.0.0",
+  "title": "Class Diagram",
+  "type": "ClassDiagram",
+  "nodes": [
+    {
+      "id": "6d18640a-e0b8-4dc7-8118-fee0fce073c5",
+      "width": 160,
+      "height": 160,
+      "type": "class",
+      "position": {
+        "x": 260,
+        "y": 110
+      },
+      "data": {
+        "name": "User",
+        "methods": [
+          {
+            "id": "7f253db7-b028-4e84-916e-7b629e454d20",
+            "name": "addFriend"
+          },
+          {
+            "id": "0b025fd2-18ef-4194-96e4-c5b561c0fe73",
+            "name": "removeFriend"
+          },
+          {
+            "id": "5f77e561-3a32-4c69-9169-2e47262cbf4f",
+            "name": "addAlarm"
+          },
+          {
+            "id": "73ef33b4-c874-41d1-97fa-7b012e349919",
+            "name": "removeAlarm"
+          }
+        ],
+        "attributes": []
+      },
+      "measured": {
+        "width": 160,
+        "height": 160
+      }
+    },
+    {
+      "id": "9ac24dc0-8662-42c4-b1c5-434891fced13",
+      "width": 160,
+      "height": 190,
+      "type": "class",
+      "position": {
+        "x": 90,
+        "y": 370
+      },
+      "data": {
+        "name": "Alarm",
+        "methods": [
+          {
+            "id": "896ce684-55dd-48d7-8601-f1e8a31880bd",
+            "name": "snooze"
+          },
+          {
+            "id": "b2cdfdf5-cee1-4743-88e0-d0e9ed4d8258",
+            "name": "set"
+          },
+          {
+            "id": "bce85ab0-fc95-49c5-9f66-da5573388fce",
+            "name": "remove"
+          }
+        ],
+        "attributes": [
+          {
+            "id": "65e572e0-d0de-4d34-85c3-ed15b972efc2",
+            "name": "time"
+          },
+          {
+            "id": "26d9639a-8fc4-4fb9-81d1-ff4534ceff04",
+            "name": "isActive"
+          }
+        ]
+      },
+      "measured": {
+        "width": 160,
+        "height": 190
+      }
+    },
+    {
+      "id": "1b998321-550f-4bb8-9a30-71f9efdd16f4",
+      "width": 160,
+      "height": 160,
+      "type": "class",
+      "position": {
+        "x": 430,
+        "y": 370
+      },
+      "data": {
+        "name": "Friend",
+        "methods": [
+          {
+            "id": "61e8c2d3-14f1-468d-bef2-801035c58a49",
+            "name": "sendNotification"
+          }
+        ],
+        "attributes": [
+          {
+            "id": "983c16b5-5dfe-4f06-996f-2fffd5ff7863",
+            "name": "firstName"
+          },
+          {
+            "id": "62c4df1d-2e4c-428e-a835-5bf2b63f2ff6",
+            "name": "lastName"
+          },
+          {
+            "id": "817d6d43-84c7-47e2-aa82-f0b46183626a",
+            "name": "email"
+          }
+        ]
+      },
+      "measured": {
+        "width": 160,
+        "height": 160
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "fea07bad-344a-47ae-bce1-72705febd869",
+      "source": "9ac24dc0-8662-42c4-b1c5-434891fced13",
+      "target": "6d18640a-e0b8-4dc7-8118-fee0fce073c5",
+      "type": "ClassComposition",
+      "sourceHandle": "top",
+      "targetHandle": "bottom-left",
+      "data": {
+        "targetMultiplicity": "",
+        "sourceMultiplicity": "*",
+        "targetRole": "alarms",
+        "points": []
+      }
+    },
+    {
+      "id": "a123d75c-f595-43a8-83e8-887d62c6c0de",
+      "source": "1b998321-550f-4bb8-9a30-71f9efdd16f4",
+      "target": "6d18640a-e0b8-4dc7-8118-fee0fce073c5",
+      "type": "ClassComposition",
+      "sourceHandle": "top",
+      "targetHandle": "bottom-right",
+      "data": {
+        "targetRole": "friends",
+        "sourceRole": "*",
+        "points": []
+      }
+    }
+  ],
+  "assessments": {}
+}
