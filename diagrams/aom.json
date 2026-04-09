@@ -43,7 +43,7 @@
     {
       "id": "9ac24dc0-8662-42c4-b1c5-434891fced13",
       "width": 160,
-      "height": 190,
+      "height": 160,
       "type": "class",
       "position": {
         "x": 90,
@@ -59,10 +59,6 @@
           {
             "id": "b2cdfdf5-cee1-4743-88e0-d0e9ed4d8258",
             "name": "set"
-          },
-          {
-            "id": "bce85ab0-fc95-49c5-9f66-da5573388fce",
-            "name": "remove"
           }
         ],
         "attributes": [
@@ -78,7 +74,7 @@
       },
       "measured": {
         "width": 160,
-        "height": 190
+        "height": 160
       }
     },
     {
