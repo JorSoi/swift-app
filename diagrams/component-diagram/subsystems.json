@@ -33,7 +33,7 @@
       },
       "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
       "data": {
-        "name": "Alarms",
+        "name": "AlarmsManager",
         "isComponentHeaderShown": true
       },
       "measured": {
@@ -52,7 +52,7 @@
       },
       "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
       "data": {
-        "name": "Friends",
+        "name": "FriendsManager",
         "isComponentHeaderShown": true
       },
       "measured": {
@@ -96,36 +96,17 @@
       }
     },
     {
-      "id": "f0fbabcb-1fec-4f87-80bb-a82eeae3f2ca",
-      "width": 380,
-      "height": 450,
-      "type": "componentSubsystem",
-      "position": {
-        "x": 10,
-        "y": 70
-      },
-      "parentId": "0b2f8acd-863b-43f9-bf50-3e4ca1ba9296",
-      "data": {
-        "name": "Database",
-        "isComponentSubsystemHeaderShown": true
-      },
-      "measured": {
-        "width": 380,
-        "height": 450
-      }
-    },
-    {
       "id": "d94ed385-ec21-4b2a-a4f1-f04872c83087",
       "width": 180,
       "height": 120,
       "type": "component",
       "position": {
-        "x": 100,
-        "y": 70
+        "x": 120,
+        "y": 110
       },
-      "parentId": "f0fbabcb-1fec-4f87-80bb-a82eeae3f2ca",
+      "parentId": "0b2f8acd-863b-43f9-bf50-3e4ca1ba9296",
       "data": {
-        "name": "Alarms",
+        "name": "AlarmsStore",
         "isComponentHeaderShown": true
       },
       "measured": {
@@ -162,7 +143,7 @@
       },
       "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
       "data": {
-        "name": "Notifications",
+        "name": "NotificationsManager",
         "isComponentHeaderShown": true
       },
       "measured": {
@@ -194,12 +175,12 @@
       "height": 120,
       "type": "component",
       "position": {
-        "x": 100,
-        "y": 200
+        "x": 120,
+        "y": 270
       },
-      "parentId": "f0fbabcb-1fec-4f87-80bb-a82eeae3f2ca",
+      "parentId": "0b2f8acd-863b-43f9-bf50-3e4ca1ba9296",
       "data": {
-        "name": "Friends",
+        "name": "FriendsStore",
         "isComponentHeaderShown": true
       },
       "measured": {
