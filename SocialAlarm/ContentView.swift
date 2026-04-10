@@ -11,16 +11,14 @@ struct ContentView: View {
     @State private var test: String = "hello"
     
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            
-            Text("Hello, world!")
-            
-            Button(test) {
-                test = "clicked"
+        TabView {
+            Tab("My Alarms", systemImage: "alarm.fill") {
+                AlarmListView()
             }
+            
+           Tab("My Friends", systemImage: "person.2.fill") {
+               // TODO: Adding Friends View in different Issue
+           }
         }
     }
 }
