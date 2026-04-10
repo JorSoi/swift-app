@@ -1,0 +1,302 @@
+{
+  "id": "f07d979a-e1d6-42cb-b52d-d647a099b226",
+  "version": "4.0.0",
+  "title": "Component Diagram",
+  "type": "ComponentDiagram",
+  "nodes": [
+    {
+      "id": "3090642f-662e-4555-907b-0cd8c7e8594c",
+      "width": 750,
+      "height": 530,
+      "type": "componentSubsystem",
+      "position": {
+        "x": 300,
+        "y": 180
+      },
+      "data": {
+        "name": "Client",
+        "isComponentSubsystemHeaderShown": true
+      },
+      "measured": {
+        "width": 750,
+        "height": 530
+      }
+    },
+    {
+      "id": "821d3c94-ed1f-406e-9eed-d1004444209a",
+      "width": 170,
+      "height": 110,
+      "type": "component",
+      "position": {
+        "x": 540,
+        "y": 100
+      },
+      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
+      "data": {
+        "name": "Alarms",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 170,
+        "height": 110
+      }
+    },
+    {
+      "id": "436cd23f-8932-4874-87e9-0a42b033b560",
+      "width": 180,
+      "height": 120,
+      "type": "component",
+      "position": {
+        "x": 530,
+        "y": 340
+      },
+      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
+      "data": {
+        "name": "Friends",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 180,
+        "height": 120
+      }
+    },
+    {
+      "id": "aa9c7dbd-3cf9-40ba-a4d7-9786a1dc1ee7",
+      "width": 30,
+      "height": 30,
+      "type": "componentInterface",
+      "position": {
+        "x": 1180,
+        "y": 430
+      },
+      "data": {
+        "name": "StorageService"
+      },
+      "measured": {
+        "width": 30,
+        "height": 30
+      }
+    },
+    {
+      "id": "0b2f8acd-863b-43f9-bf50-3e4ca1ba9296",
+      "width": 400,
+      "height": 530,
+      "type": "componentSubsystem",
+      "position": {
+        "x": 1360,
+        "y": 180
+      },
+      "data": {
+        "name": "Server",
+        "isComponentSubsystemHeaderShown": true
+      },
+      "measured": {
+        "width": 400,
+        "height": 530
+      }
+    },
+    {
+      "id": "f0fbabcb-1fec-4f87-80bb-a82eeae3f2ca",
+      "width": 380,
+      "height": 450,
+      "type": "componentSubsystem",
+      "position": {
+        "x": 10,
+        "y": 70
+      },
+      "parentId": "0b2f8acd-863b-43f9-bf50-3e4ca1ba9296",
+      "data": {
+        "name": "Database",
+        "isComponentSubsystemHeaderShown": true
+      },
+      "measured": {
+        "width": 380,
+        "height": 450
+      }
+    },
+    {
+      "id": "d94ed385-ec21-4b2a-a4f1-f04872c83087",
+      "width": 180,
+      "height": 120,
+      "type": "component",
+      "position": {
+        "x": 100,
+        "y": 70
+      },
+      "parentId": "f0fbabcb-1fec-4f87-80bb-a82eeae3f2ca",
+      "data": {
+        "name": "Alarms",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 180,
+        "height": 120
+      }
+    },
+    {
+      "id": "27661281-21db-45c7-8e34-921e665d70d7",
+      "width": 30,
+      "height": 30,
+      "type": "componentInterface",
+      "position": {
+        "x": 90,
+        "y": 340
+      },
+      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
+      "data": {
+        "name": "FriendsService"
+      },
+      "measured": {
+        "width": 30,
+        "height": 30
+      }
+    },
+    {
+      "id": "583b433f-9131-4f14-9cc8-344570cc4e21",
+      "width": 170,
+      "height": 110,
+      "type": "component",
+      "position": {
+        "x": 20,
+        "y": 100
+      },
+      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
+      "data": {
+        "name": "Notifications",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 170,
+        "height": 110
+      }
+    },
+    {
+      "id": "19ab510e-996f-4af6-b29a-e2ab54d95265",
+      "width": 30,
+      "height": 30,
+      "type": "componentInterface",
+      "position": {
+        "x": 300,
+        "y": 140
+      },
+      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
+      "data": {
+        "name": "NotificationsService"
+      },
+      "measured": {
+        "width": 30,
+        "height": 30
+      }
+    },
+    {
+      "id": "49b1e9bc-9371-43b6-805e-e4bfe55e47f6",
+      "width": 180,
+      "height": 120,
+      "type": "component",
+      "position": {
+        "x": 100,
+        "y": 200
+      },
+      "parentId": "f0fbabcb-1fec-4f87-80bb-a82eeae3f2ca",
+      "data": {
+        "name": "Friends",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 180,
+        "height": 120
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "dffa9801-e311-45e9-a74f-edd89b372d06",
+      "source": "821d3c94-ed1f-406e-9eed-d1004444209a",
+      "target": "aa9c7dbd-3cf9-40ba-a4d7-9786a1dc1ee7",
+      "type": "ComponentRequiredInterface",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "ae18b95b-7eef-4680-9670-6624e0a97f05",
+      "source": "436cd23f-8932-4874-87e9-0a42b033b560",
+      "target": "aa9c7dbd-3cf9-40ba-a4d7-9786a1dc1ee7",
+      "type": "ComponentRequiredInterface",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "d24ed02e-12cc-46ff-affd-8f7bbe6a6193",
+      "source": "aa9c7dbd-3cf9-40ba-a4d7-9786a1dc1ee7",
+      "target": "d94ed385-ec21-4b2a-a4f1-f04872c83087",
+      "type": "ComponentProvidedInterface",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "40c503ee-b844-468b-ad99-490ed1f9bd05",
+      "source": "27661281-21db-45c7-8e34-921e665d70d7",
+      "target": "436cd23f-8932-4874-87e9-0a42b033b560",
+      "type": "ComponentProvidedInterface",
+      "sourceHandle": "bottom",
+      "targetHandle": "left",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "922a9219-0aeb-4372-aad5-6fa847cea92f",
+      "source": "583b433f-9131-4f14-9cc8-344570cc4e21",
+      "target": "27661281-21db-45c7-8e34-921e665d70d7",
+      "type": "ComponentRequiredInterface",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "7b761270-5f22-48e1-8731-d277d86db287",
+      "source": "583b433f-9131-4f14-9cc8-344570cc4e21",
+      "target": "19ab510e-996f-4af6-b29a-e2ab54d95265",
+      "type": "ComponentProvidedInterface",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "5f3d2c22-e789-4bcf-872e-4b35b9f92d12",
+      "source": "821d3c94-ed1f-406e-9eed-d1004444209a",
+      "target": "19ab510e-996f-4af6-b29a-e2ab54d95265",
+      "type": "ComponentRequiredInterface",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "d13d78cd-d701-4c5e-8494-4baea80ef056",
+      "source": "49b1e9bc-9371-43b6-805e-e4bfe55e47f6",
+      "target": "aa9c7dbd-3cf9-40ba-a4d7-9786a1dc1ee7",
+      "type": "ComponentProvidedInterface",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "data": {
+        "points": []
+      }
+    }
+  ],
+  "assessments": {}
+}
