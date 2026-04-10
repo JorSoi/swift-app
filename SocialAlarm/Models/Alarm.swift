@@ -10,12 +10,8 @@ import AlarmKit
 import AppIntents
 
 struct Alarm: Identifiable {
-    let id = UUID()
+    let id: UUID
     var time: Date
     var label: String
     var isActive: Bool
-}
-
-
-func scheduleAlarm () async {
 }

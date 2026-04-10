@@ -11,9 +11,11 @@ import AlarmKit
 // The configuration form allowing the user to setup an alarm
 struct AlarmSheetView : View {
     @Environment(\.dismiss) var dismiss
-    
-    @State private var selectedTime = Date()
-    @State private var alarmLabel = ""
+        
+        @State private var viewModel = AlarmViewModel.shared
+        
+        @State private var selectedTime = Date()
+        @State private var alarmLabel = ""
     
     var body: some View {
         NavigationStack {
@@ -50,7 +52,7 @@ struct AlarmSheetView : View {
                     Button(action: {
                         Task {
                             do {
-                                try await setAlarm()
+                                try await viewModel.createAlarm(time: selectedTime, label: alarmLabel)
                                 dismiss()
                             } catch {
                                 print("Failed to schedule alarm: \(error)")
@@ -64,42 +66,6 @@ struct AlarmSheetView : View {
                 }
             }
         }
-    }
-    
-    private func setAlarm() async throws {
-        let alert = AlarmPresentation.Alert(title: LocalizedStringResource(stringLiteral: alarmLabel))
-        let presentation = AlarmPresentation(alert: alert)
-        
-        // Attributes
-        let attributes = AlarmKit.AlarmAttributes<AlarmAttributes>(
-            presentation: presentation,
-            tintColor: .blue
-        )
-        
-        // 1. Extract the exact hour and minute from the selected Date using the user's current calendar
-        let components = Calendar.current.dateComponents([.hour, .minute], from: selectedTime)
-        
-        // Safely unwrap the time parts
-        let hour = components.hour ?? 0
-        let minute = components.minute ?? 0
-        
-        // Construct Schedule
-        let targetTime = AlarmKit.Alarm.Schedule.Relative.Time(hour: hour, minute: minute)
-        let schedule = AlarmKit.Alarm.Schedule.relative(
-            AlarmKit.Alarm.Schedule.Relative(time: targetTime, repeats: .never)
-        )
-        
-        
-        let config = AlarmManager.AlarmConfiguration(schedule: schedule, attributes: attributes)
-        
-        let id = UUID()
-        
-        _ = try await AlarmManager.shared.schedule(id:id, configuration: config)
-        
-        // TODO: Create the final Alarm object and save it to your AlarmManager/Database
-        
-        
-        print("Alarm created for \(hour):\(String(format: "%02d", minute)) with label '\(alert.title)'")
     }
 }
 

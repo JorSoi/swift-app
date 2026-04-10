@@ -9,7 +9,7 @@ import SwiftUI
 import AlarmKit
 
 struct ContentView: View {
-    @State private var isAuthorized: Bool = false
+    @State private var isAuthorized: Bool = true
     
     var body: some View {
         Group {
