@@ -204,8 +204,8 @@ Each subsection below must include:
 
 ![Subsystem Decomposition](diagrams/component-diagram/subsystem_decomposition.png)
 
-* Subsystem A — responsibilities, key types, inbound/outbound data
-* Subsystem B — ...
+* Server Subsystem - Handles data persistence through database. It stores both alarms and users
+* Client Subsystem — Uses alarm, friends and notification components to trigger alarms and send notifications to all the friends once snoozed.
 * ...
 
 ---
