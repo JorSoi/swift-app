@@ -6,45 +6,68 @@
 //
 
 import SwiftUI
+import AlarmKit
 
 // The configuration form allowing the user to setup an alarm
 struct AlarmSheetView : View {
     @Environment(\.dismiss) var dismiss
+        
+        @State private var viewModel = AlarmViewModel.shared
+        
+        @State private var selectedTime = Date()
+        @State private var alarmLabel = ""
     
     var body: some View {
         NavigationStack {
-            // Placeholder content
-            Text("Alarm creation form")
-                .foregroundColor(.secondary)
-            // TODO: Add actual Form here. This is done in another ticket
+            Form {
+                // Section for the Time Picker
+                Section {
+                    DatePicker("Time", selection: $selectedTime, displayedComponents: .hourAndMinute)
+                        .datePickerStyle(.wheel)
+                        .labelsHidden()
+                        .frame(maxWidth: .infinity, alignment: .center)
+                }
+                
+                // Section for the Label Input
+                Section {
+                    TextField("Label", text: $alarmLabel)
+                }
+            }
             
-            // Sheet Configuration
-                .navigationTitle("New Alarm")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    // Left side Cancel Button
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button(action: {
-                            dismiss()
-                        }) {
-                            Image(systemName: "xmark")
-                                .foregroundColor(.black)
-                        }
-                    }
-                    
-                    // Right side Save Button
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(action: {
-                            print("Save alarm")
-                            dismiss()
-                        }) {
-                            Image(systemName: "checkmark")
-                                .fontWeight(.semibold)
-                        }.buttonStyle(.borderedProminent)
+            .navigationTitle("New Alarm")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                // Left side Cancel Button
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(action: {
+                        dismiss()
+                    }) {
+                        Image(systemName: "xmark")
+                            .foregroundColor(.black)
                     }
                 }
+                
+                // Right side Save Button
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: {
+                        Task {
+                            do {
+                                try await viewModel.createAlarm(time: selectedTime, label: alarmLabel)
+                                dismiss()
+                            } catch {
+                                print("Failed to schedule alarm: \(error)")
+                            }
+                        }
+                    }) {
+                        Image(systemName: "checkmark")
+                            .fontWeight(.semibold)
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+            }
         }
-    }}
+    }
+}
 
 #Preview {
     ContentView()

@@ -10,18 +10,13 @@ import SwiftUI
 
 // The list of all alarms
 struct AlarmListView : View {
-    @State private var alarms: [Alarm] = [
-        Alarm(time: Date(), label: "Wake Up", isActive: true),
-        Alarm(time: Date(), label: "Gym", isActive: false),
-        Alarm(time: Date(), label: "Bedtime", isActive: true)
-    ]
-    
+    @State private var viewModel = AlarmViewModel.shared
     @State private var isPresentingNewAlarm: Bool = false
     
     var body: some View {
         NavigationStack {
             Group {
-                if alarms.isEmpty {
+                if viewModel.alarms.isEmpty {
                     VStack(spacing: 20) {
                         Text("No alarms set.")
                             .foregroundColor(.secondary)
@@ -38,9 +33,10 @@ struct AlarmListView : View {
                     }
                 } else {
                     List {
-                        ForEach($alarms) { $alarm in
+                        ForEach($viewModel.alarms) { $alarm in
                             AlarmRowView(alarm: $alarm)
                         }
+                        .onDelete(perform: viewModel.deleteAlarm)
                     }
                 }
             }
