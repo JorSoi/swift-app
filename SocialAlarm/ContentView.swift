@@ -45,7 +45,6 @@ struct ContentView: View {
         }
     }
     
-    
     func checkAndAuthorize () async throws {
         switch AlarmManager.shared.authorizationState {
         case .notDetermined:
