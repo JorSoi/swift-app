@@ -20,7 +20,7 @@ struct ContentView: View {
                     }
                     
                     Tab("My Friends", systemImage: "person.2.fill") {
-                        // TODO: Adding Friends View in different Issue
+                        FriendListView()
                     }
                 }
             } else {

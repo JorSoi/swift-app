@@ -27,6 +27,7 @@ targets:
     info:
       path: SocialAlarm/Supporting/Info.plist # TODO: Adjust path if you rename the folder
       properties:
+        NSAlarmKitUsageDescription: "SocialAlarm needs permission to schedule and manage your wake-up alarms."
         CFBundleDisplayName: $(DISPLAY_NAME)
         CFBundleLocalizations: [ en ]
         CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
