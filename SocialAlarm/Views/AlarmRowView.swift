@@ -14,7 +14,7 @@ struct AlarmRowView: View {
     var body: some View {
         Toggle(isOn: $alarm.isActive) {
             VStack(alignment: .leading, spacing: 4) {
-        Text(alarm.time, style: .time)
+                Text(alarm.time, style: .time)
                     .font(.largeTitle)
                 Text(alarm.label)
                     .font(.subheadline)
@@ -22,6 +22,13 @@ struct AlarmRowView: View {
             }
         }
         .padding(.vertical, 10)
+        .onChange(of: alarm.isActive) {_, newValue in
+            if newValue == false {
+                AlarmViewModel.shared.deactivateAlarm(id: alarm.id)
+            } else {
+                AlarmViewModel.shared.reactivateAlarm(id: alarm.id)
+            }
+        }
     }
 }
 
