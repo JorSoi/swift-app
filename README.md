@@ -192,7 +192,7 @@ Each subsection below must include:
 
 > TODO: Add an analysis object model diagram showing relationships between key entities in your app.
 
-![Analysis Object Model](diagrams/aom.png)
+![Analysis Object Model](diagrams/aom-diagram/aom.png)
 
 ### Architecture
 
@@ -202,13 +202,9 @@ Each subsection below must include:
 
 * **Instructions:** Create a UML component diagram with [Apollon](https://apollon.aet.cit.tum.de) or the [Apollon VS Code extension](https://marketplace.visualstudio.com/items?itemName=aet-tum.apollon-extension), export as a **PNG or JPEG** (not SVG) and insert it below.
 
-<!-- Replace the path below with the actual path to your exported subsystem decomposition image -->
-![Subsystem Decomposition](diagrams/subsystem_decomposition.png)
+![Subsystem Decomposition](diagrams/component-diagram/subsystems.png)
 
-* Subsystem A — responsibilities, key types, inbound/outbound data
-* Subsystem B — ...
-* ...
+* Server Subsystem - Handles data persistence through database. It stores both alarms and users
+* Client Subsystem — Uses AlarmsManager, FriendsManager and NotificationsManager components to trigger alarms and send notifications to all the friends once snoozed.
 
 ---
-
-*Replace all TODOs and keep this document current. It is both your planning guide and part of your final deliverable.*
