@@ -29,5 +29,4 @@ class FriendViewModel {
     func notifyFriends() {
         // TODO: Handled in Issue #14
     }
-    
 }

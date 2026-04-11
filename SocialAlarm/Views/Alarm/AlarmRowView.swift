@@ -28,12 +28,6 @@ struct AlarmRowView: View {
             } else {
                 AlarmViewModel.shared.reactivateAlarm(id: alarm.id)
             }
-        }.onChange(of: alarm.isActive) {_, newValue in
-            if newValue == false {
-                AlarmViewModel.shared.deactivateAlarm(id: alarm.id)
-            } else {
-                AlarmViewModel.shared.reactivateAlarm(id: alarm.id)
-            }
         }
     }
 }
