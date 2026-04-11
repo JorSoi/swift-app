@@ -25,10 +25,21 @@ class AlarmViewModel {
             // Cancel the alarm in AlarmKit
             do {
                 try AlarmManager.shared.cancel(id: id)
-                print("Successfully canceled alarm \(id) in AlarmKit")
+                print("Successfully canceled system schedule for \(id)")
+            } catch let error as NSError where error.domain == "com.apple.AlarmKit.Alarm" && error.code == 0 {
+                // The alarm was already gone (Intent stopped it). This is expected.
+                print("System schedule already cleared by intent. All good.")
             } catch {
-                print("Failed to cancel alarm in AlarmKit: \(error)")
+                // Something actually went wrong. The system alarm is STILL ACTIVE.
+                print("CRITICAL: Failed to cancel alarm: \(error)")
+                
+                // Roll back the UI state
+                alarms[index].isActive = true
+                
+                return // Quit execution
             }
+            
+            print("Alarm successfully deactivated locally and in system.")
         }
     }
     
@@ -124,15 +135,16 @@ class AlarmViewModel {
     // MARK: - Submit Alarm to AlarmKit
     /// Reusable logic to configure and schedule an alarm in AlarmKit
     private func scheduleInAlarmKit(id: UUID, time: Date, label: String) async throws {
-        let snoozeButton = AlarmButton(text: "Snooze", textColor: .white, systemImageName: "app.fill")
+        let snoozeButton = AlarmButton(text: "Snooze", textColor: .white, systemImageName: "repeat.circle")
         
         let alert = AlarmPresentation.Alert(
             title: LocalizedStringResource(stringLiteral: label),
             secondaryButton: snoozeButton,
             secondaryButtonBehavior: .custom)
+        
         let presentation = AlarmPresentation(alert: alert)
         
-        let attributes = AlarmKit.AlarmAttributes<AlarmAttributes>(
+        let attributes = AlarmKit.AlarmAttributes<SocialAlarmAttributes>(
             presentation: presentation,
             tintColor: .blue
         )
@@ -149,7 +161,8 @@ class AlarmViewModel {
         let config = AlarmManager.AlarmConfiguration(
             schedule: schedule,
             attributes: attributes,
-            secondaryIntent: CustomSnoozeIntent(alarmID: id)
+            stopIntent: StopAlarmIntent(alarmID: id),
+            secondaryIntent: SnoozeAlarmIntent(alarmID: id)
         )
         
         _ = try await AlarmManager.shared.schedule(id: id, configuration: config)

@@ -9,7 +9,7 @@ import AppIntents
 import AlarmKit
 import Foundation
 
-struct CustomSnoozeIntent: LiveActivityIntent {
+struct SnoozeAlarmIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Snooze Alarm"
     
     // Pass the alarmID for alarm to snooze
@@ -24,7 +24,7 @@ struct CustomSnoozeIntent: LiveActivityIntent {
     
     // MARK: - Placeholder Function
     func notifyFriends() {
-        print("Placeholder function triggered for alarm: \(alarmID)")
+        print("Notifying friends for alarm: \(alarmID)")
         // TODO: Handled by Issue #14
     }
     

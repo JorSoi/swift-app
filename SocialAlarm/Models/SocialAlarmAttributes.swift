@@ -8,6 +8,6 @@
 import AlarmKit
 
 // Define this outside your view
-struct AlarmAttributes: AlarmMetadata {
+struct SocialAlarmAttributes: AlarmMetadata {
     var label: String
 }
