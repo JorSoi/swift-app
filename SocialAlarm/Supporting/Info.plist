@@ -26,10 +26,8 @@
 	<string>1</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>LSApplicationCategoryType</key>
-	<string></string>
 	<key>NSAlarmKitUsageDescription</key>
-	<string></string>
+	<string>SocialAlarm needs permission to schedule and manage your wake-up alarms.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIViewControllerBasedStatusBarAppearance</key>

@@ -29,19 +29,19 @@ struct SnoozeAlarmIntent: LiveActivityIntent {
     }
     
     func perform() async throws -> some IntentResult {
-            print("Executing SnoozeIntent for alarm: \(alarmID)")
-            
-            guard let originalUUID = UUID(uuidString: alarmID) else {
-                print("Invalid Alarm ID")
-                return .result()
-            }
-            
-            // Send notification to friends
-            notifyFriends()
-            
-            // Call the new snooze method on the ViewModel
-            await AlarmViewModel.shared.snoozeAlarm(id: originalUUID, minutesToAdd: 1) // Using 1 min for debugging purposes
-            
+        print("Executing SnoozeIntent for alarm: \(alarmID)")
+        
+        guard let originalUUID = UUID(uuidString: alarmID) else {
+            print("Invalid Alarm ID")
             return .result()
         }
+        
+        // Send notification to friends
+        await FriendViewModel.shared.notifyFriends()
+
+        // Call the new snooze method on the ViewModel
+        await AlarmViewModel.shared.snoozeAlarm(id: originalUUID, minutesToAdd: 1) // TODO: Set correct time for production
+        
+        return .result()
+    }
 }

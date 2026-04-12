@@ -18,6 +18,10 @@ struct FriendSheetView : View {
     @State private var lastName = ""
     @State private var email = ""
     
+    var hasUniqueEmail: Bool {
+        !viewModel.friends.contains(where: { $0.email == email })
+    }
+    
     var isFormValid: Bool {
         let emailRegex = /^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,64}$/
         
@@ -25,13 +29,13 @@ struct FriendSheetView : View {
         let hasLastName = !lastName.trimmingCharacters(in: .whitespaces).isEmpty
         let hasValidEmail = email.contains(emailRegex)
         
-        return hasFirstName && hasLastName && hasValidEmail
+        return hasFirstName && hasLastName && hasValidEmail && hasUniqueEmail
     }
     
     var body: some View {
         NavigationStack {
             Form {
-                Section("Profile Information") {
+                Section {
                     TextField("First Name", text: $firstName)
                     TextField("Last Name", text: $lastName)
                     TextField("Email", text: $email)
@@ -39,6 +43,12 @@ struct FriendSheetView : View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .textContentType(.emailAddress)
+                } header: {
+                    Text("Profile Information")
+                } footer: {
+                   if !hasUniqueEmail {
+                       Text("This email already exists. Please choose another one.").foregroundStyle(.red)
+                    }
                 }
             }
             

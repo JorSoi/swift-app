@@ -32,9 +32,14 @@ struct FriendListView : View {
                     }
                 } else {
                     List {
-                        ForEach($viewModel.friends) { $friend in
-                            FriendRowView(friend: $friend)
-                        }.onDelete(perform: viewModel.deleteFriend)
+                        Section {
+                            ForEach($viewModel.friends) { $friend in
+                                FriendRowView(friend: $friend)
+                            }
+                            .onDelete(perform: viewModel.deleteFriend)
+                        } footer: {
+                            Text("Note: You will send actual notifications all of these friends, so better get up!")
+                        }
                     }
                 }
             }
