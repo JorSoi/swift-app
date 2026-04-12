@@ -40,8 +40,7 @@ struct FriendListView : View {
                             ForEach(friends) { friend in
                                 FriendRowView(friend: friend)
                             }
-                            .onDelete {
-                                indexSet in
+                            .onDelete {indexSet in
                                 viewModel.deleteFriend(at: indexSet, from: friends, context: context)
                             }
                         } footer: {
