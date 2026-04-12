@@ -6,16 +6,20 @@
 //
 
 import SwiftUI
+import SwiftData
 
 // The list of all friends
 struct FriendListView : View {
-    @Bindable private var viewModel = FriendViewModel.shared
+    @Query private var friends: [Friend]
+    @Environment(\.modelContext) private var context
+    
+    private var viewModel = FriendViewModel.shared
     @State private var isPresentingNewFriend: Bool = false
     
     var body: some View {
         NavigationStack {
             Group {
-                if viewModel.friends.isEmpty {
+                if friends.isEmpty {
                     VStack(spacing: 20) {
                         Text("No friends yet.")
                             .foregroundColor(.secondary)
@@ -33,10 +37,13 @@ struct FriendListView : View {
                 } else {
                     List {
                         Section {
-                            ForEach($viewModel.friends) { $friend in
-                                FriendRowView(friend: $friend)
+                            ForEach(friends) { friend in
+                                FriendRowView(friend: friend)
                             }
-                            .onDelete(perform: viewModel.deleteFriend)
+                            .onDelete {
+                                indexSet in
+                                viewModel.deleteFriend(at: indexSet, from: friends, context: context)
+                            }
                         } footer: {
                             Text("Note: You will send actual notifications all of these friends, so better get up!")
                         }
@@ -55,7 +62,7 @@ struct FriendListView : View {
                 }
             }
             .sheet(isPresented: $isPresentingNewFriend) {
-                FriendSheetView()
+                FriendSheetView(friends: friends)
             }
         }
     }

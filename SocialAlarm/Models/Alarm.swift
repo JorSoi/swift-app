@@ -6,12 +6,19 @@
 //
 
 import Foundation
-import AlarmKit
-import AppIntents
+import SwiftData
 
-struct Alarm: Identifiable {
-    let id: UUID
+@Model
+final class Alarm: Identifiable {
+    var id: UUID
     var time: Date
     var label: String
     var isActive: Bool
+    
+    init(id: UUID = UUID(), time: Date, label: String, isActive: Bool) {
+        self.id = id
+        self.time = time
+        self.label = label
+        self.isActive = isActive
+    }
 }

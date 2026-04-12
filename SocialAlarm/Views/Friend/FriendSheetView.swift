@@ -11,15 +11,16 @@ import AlarmKit
 // The configuration form allowing the user to add a new friend
 struct FriendSheetView : View {
     @Environment(\.dismiss) var dismiss
-    
+    @Environment(\.modelContext) private var context
     @State private var viewModel = FriendViewModel.shared
+    let friends: [Friend]
     
     @State private var firstName = ""
     @State private var lastName = ""
     @State private var email = ""
     
     var hasUniqueEmail: Bool {
-        !viewModel.friends.contains(where: { $0.email == email })
+        !friends.contains(where: { $0.email == email })
     }
     
     var isFormValid: Bool {
@@ -68,11 +69,7 @@ struct FriendSheetView : View {
                 // Right side Save Button
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: {
-                        viewModel.addFriend(
-                            firstName: firstName,
-                            lastName: lastName,
-                            email: email)
-                        
+                        viewModel.addFriend(Friend(firstName: firstName, lastName: lastName, email: email), context: context)
                         dismiss()
                     }) {
                         Image(systemName: "checkmark")

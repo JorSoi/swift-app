@@ -9,7 +9,7 @@ import SwiftUI
 
 // Represents a single row within the AlarmList
 struct AlarmRowView: View {
-    @Binding var alarm: Alarm
+    @Bindable var alarm: Alarm
     
     var body: some View {
         Toggle(isOn: $alarm.isActive) {
@@ -24,9 +24,9 @@ struct AlarmRowView: View {
         .padding(.vertical, 10)
         .onChange(of: alarm.isActive) {_, newValue in
             if newValue == false {
-                AlarmViewModel.shared.deactivateAlarm(id: alarm.id)
+                AlarmViewModel.shared.deactivateAlarm(alarm)
             } else {
-                AlarmViewModel.shared.reactivateAlarm(id: alarm.id)
+                AlarmViewModel.shared.reactivateAlarm(alarm)
             }
         }
     }
