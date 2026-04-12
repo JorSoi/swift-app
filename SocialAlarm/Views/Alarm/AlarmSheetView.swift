@@ -11,12 +11,14 @@ import os
 
 // The configuration form allowing the user to setup an alarm
 struct AlarmSheetView : View {
-        @Environment(\.dismiss) var dismiss
-        @State private var viewModel = AlarmViewModel.shared
-        @Environment(\.modelContext) private var context
-        
-        @State private var selectedTime = Date()
-        @State private var alarmLabel = ""
+    @Environment(\.dismiss) var dismiss
+    @State private var viewModel = AlarmViewModel.shared
+    @Environment(\.modelContext) private var context
+    
+    @Binding var showToast: Bool
+    
+    @State private var selectedTime = Date()
+    @State private var alarmLabel = ""
     
     var body: some View {
         NavigationStack {
@@ -54,6 +56,7 @@ struct AlarmSheetView : View {
                         Task {
                             do {
                                 try await viewModel.createAlarm(time: selectedTime, label: alarmLabel, context: context)
+                                showToast = true
                                 dismiss()
                             } catch {
                                 Logger.shared.error("Failed to schedule alarm: \(error)")
@@ -71,5 +74,5 @@ struct AlarmSheetView : View {
 }
 
 #Preview {
-    AlarmSheetView()
+    AlarmSheetView(showToast: .constant(false))
 }

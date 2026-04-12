@@ -13,7 +13,9 @@ struct FriendSheetView : View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) private var context
     @State private var viewModel = FriendViewModel.shared
+
     let friends: [Friend]
+    @Binding var showToast: Bool
     
     @State private var firstName = ""
     @State private var lastName = ""
@@ -70,6 +72,7 @@ struct FriendSheetView : View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: {
                         viewModel.addFriend(Friend(firstName: firstName, lastName: lastName, email: email), context: context)
+                        showToast = true
                         dismiss()
                     }) {
                         Image(systemName: "checkmark")
@@ -84,8 +87,11 @@ struct FriendSheetView : View {
 }
 
 #Preview {
-    FriendSheetView(friends: [
-        Friend(firstName: "Jorim", lastName: "Soika", email: "jorim.soika@tum.de")
-    ])
+    FriendSheetView(
+        friends: [
+            Friend(firstName: "Jorim", lastName: "Soika", email: "jorim.soika@tum.de")
+        ],
+        showToast: .constant(false)
+    )
     .modelContainer(for: Friend.self, inMemory: true)
 }

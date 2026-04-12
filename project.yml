@@ -22,8 +22,9 @@ targets:
       - path: SocialAlarm # TODO: Adjust Name
     scheme: {}
     dependencies:
-      - package: SwiftCollections
+        - package: SwiftCollections
         product: Collections
+        - package: AlertToast
 
     info:
       path: SocialAlarm/Supporting/Info.plist # TODO: Adjust path if you rename the folder
