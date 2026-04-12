@@ -7,6 +7,7 @@
 
 import SwiftUI
 import AlarmKit
+import os
 
 struct ContentView: View {
     @State private var isAuthorized: Bool = true
@@ -40,7 +41,7 @@ struct ContentView: View {
             do {
                 try await checkAndAuthorize()
             } catch {
-                print(error.localizedDescription)
+                Logger.shared.error("\(error.localizedDescription)")
             }
         }
     }

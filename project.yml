@@ -10,6 +10,7 @@ fileGroups:
   - project.yml
   - README.md
   - diagrams
+  - screenshots
 
 targets:
   SocialAlarm:  # TODO: Adjust Name

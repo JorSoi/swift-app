@@ -84,5 +84,8 @@ struct FriendSheetView : View {
 }
 
 #Preview {
-    ContentView()
+    FriendSheetView(friends: [
+        Friend(firstName: "Jorim", lastName: "Soika", email: "jorim.soika@tum.de")
+    ])
+    .modelContainer(for: Friend.self, inMemory: true)
 }

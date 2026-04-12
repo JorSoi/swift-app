@@ -33,5 +33,9 @@ struct AlarmRowView: View {
 }
 
 #Preview {
-    ContentView()
+    let mockAlarm = Alarm(time: Date(), label: "Gym Session", isActive: true)
+    
+    return AlarmRowView(alarm: mockAlarm)
+        .padding()
+        .modelContainer(for: Alarm.self, inMemory: true)
 }

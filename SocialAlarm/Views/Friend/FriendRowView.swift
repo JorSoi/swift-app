@@ -31,5 +31,9 @@ struct FriendRowView: View {
 }
 
 #Preview {
-    FriendListView()
+    let mockFriend = Friend(firstName: "Jorim", lastName: "Soika", email: "jorim.soika@tum.de")
+    
+    return FriendRowView(friend: mockFriend)
+        .padding()
+        .modelContainer(for: Alarm.self, inMemory: true)
 }

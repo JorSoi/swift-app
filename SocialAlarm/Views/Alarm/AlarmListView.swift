@@ -65,5 +65,5 @@ struct AlarmListView : View {
     }
 }
 #Preview {
-    ContentView()
+    AlarmListView()
 }

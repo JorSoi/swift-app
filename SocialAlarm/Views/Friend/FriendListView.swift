@@ -67,5 +67,5 @@ struct FriendListView : View {
     }
 }
 #Preview {
-    ContentView()
+    FriendListView()
 }

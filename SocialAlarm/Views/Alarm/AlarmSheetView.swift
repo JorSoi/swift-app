@@ -7,6 +7,7 @@
 
 import SwiftUI
 import AlarmKit
+import os
 
 // The configuration form allowing the user to setup an alarm
 struct AlarmSheetView : View {
@@ -55,7 +56,7 @@ struct AlarmSheetView : View {
                                 try await viewModel.createAlarm(time: selectedTime, label: alarmLabel, context: context)
                                 dismiss()
                             } catch {
-                                print("Failed to schedule alarm: \(error)")
+                                Logger.shared.error("Failed to schedule alarm: \(error)")
                             }
                         }
                     }) {
@@ -70,5 +71,5 @@ struct AlarmSheetView : View {
 }
 
 #Preview {
-    ContentView()
+    AlarmSheetView()
 }
