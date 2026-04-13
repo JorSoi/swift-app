@@ -8,127 +8,92 @@
 import SwiftUI
 import Observation
 import AlarmKit
+import SwiftData
 
 @Observable
 class AlarmViewModel {
     static let shared = AlarmViewModel()
     
-    var alarms: [Alarm] = []
-    
     // MARK: - Deactivate Alarm
     @MainActor
-    func deactivateAlarm(id: UUID) {
-        if let index = alarms.firstIndex(where: { $0.id == id }) {
-            // Update local state
-            alarms[index].isActive = false
+    func deactivateAlarm(_ alarm: Alarm) {
+        // Optimistically update State
+        alarm.isActive = false
+        
+        do {
+            try AlarmManager.shared.cancel(id: alarm.id)
+            print("Successfully canceled system schedule for \(alarm.id)")
+        } catch let error as NSError where error.domain == "com.apple.AlarmKit.Alarm" && error.code == 0 {
+            print("System schedule already cleared by intent. All good.")
+        } catch {
+            print("CRITICAL: Failed to cancel alarm: \(error)")
             
-            // Cancel the alarm in AlarmKit
-            do {
-                try AlarmManager.shared.cancel(id: id)
-                print("Successfully canceled system schedule for \(id)")
-            } catch let error as NSError where error.domain == "com.apple.AlarmKit.Alarm" && error.code == 0 {
-                // The alarm was already gone (Intent stopped it). This is expected.
-                print("System schedule already cleared by intent. All good.")
-            } catch {
-                // Something actually went wrong. The system alarm is STILL ACTIVE.
-                print("CRITICAL: Failed to cancel alarm: \(error)")
-                
-                // Roll back the UI state
-                alarms[index].isActive = true
-                
-                return // Quit execution
-            }
-            
-            print("Alarm successfully deactivated locally and in system.")
+            // Reset Alarm on error
+            alarm.isActive = true
         }
     }
     
     // MARK: - Reactivate Alarm
-    func reactivateAlarm(id: UUID) {
-        guard let index = alarms.firstIndex(where: { $0.id == id }) else {
-            return
-        }
-        
-        // Update local state
-        alarms[index].isActive = true
-        let alarmToReactivate = alarms[index]
-        
-        // Scheduling is async, so we wrap it in a Task
+    @MainActor
+    func reactivateAlarm(_ alarm: Alarm) {
         Task {
             do {
                 try await scheduleInAlarmKit(
-                    id: alarmToReactivate.id,
-                    time: alarmToReactivate.time,
-                    label: alarmToReactivate.label
+                    id: alarm.id,
+                    time: alarm.time,
+                    label: alarm.label
                 )
-                print("Successfully reactivated alarm \(id) in AlarmKit")
+                alarm.isActive = true
+                print("Successfully reactivated alarm \(alarm.id) in AlarmKit")
             } catch {
                 print("Failed to reactivate alarm in AlarmKit: \(error)")
                 
-                // Optionally revert the toggle if scheduling fails
-                await MainActor.run {
-                    if let revertIndex = self.alarms.firstIndex(where: { $0.id == id }) {
-                        self.alarms[revertIndex].isActive = false
-                    }
-                }
+                // Update Alarm
+                alarm.isActive = false
             }
         }
     }
     
     // MARK: - Delete Alarm
-    func deleteAlarm(at offsets: IndexSet) {
+    func deleteAlarm(at offsets: IndexSet, from alarms: [Alarm], context: ModelContext) {
         for index in offsets {
-            let alarmID = alarms[index].id
-            try? AlarmManager.shared.cancel(id: alarmID)
+            let alarm = alarms[index]
+            try? AlarmManager.shared.cancel(id: alarm.id) // Cancel in system
+            context.delete(alarm) // Delete from SwiftData
         }
-        
-        alarms.remove(atOffsets: offsets)
-        
-        print("Successfully removed alarm permanently")
     }
     
     // MARK: - Create Alarm
-    func createAlarm(time: Date, label: String) async throws {
+    @MainActor
+    func createAlarm(time: Date, label: String, context: ModelContext) async throws {
         let sharedID = UUID()
         
         // Generate and schedule using the helper method
         try await scheduleInAlarmKit(id: sharedID, time: time, label: label)
         
-        // Update local state
-        alarms.append(Alarm(id: sharedID, time: time, label: label, isActive: true))
+        // Create and insert into SwiftData
+        let newAlarm = Alarm(id: sharedID, time: time, label: label, isActive: true)
+        context.insert(newAlarm)
     }
     
     // MARK: - Snooze Logic
-    
     @MainActor
-    func snoozeAlarm(id: UUID, minutesToAdd: Int = 10) async {
-        // Find the existing alarm
-        guard let index = alarms.firstIndex(where: { $0.id == id }) else {
-            print("Alarm not found for snoozing.")
-            return
-        }
-        
-        let existingAlarm = alarms[index]
-        
-        // Calculate the new time
+    func snoozeAlarm(_ alarm: Alarm, minutesToAdd: Int = 10) async {
         guard let newTime = Calendar.current.date(byAdding: .minute, value: minutesToAdd, to: Date()) else {
-            print("Failed to calculate snooze time.")
             return
         }
         
-        // Cancel the current schedule in AlarmKit (safeguard before rescheduling)
         do {
-            try AlarmManager.shared.cancel(id: id)
+            try AlarmManager.shared.cancel(id: alarm.id)
         } catch {
             print("Failed to cancel original alarm schedule: \(error)")
         }
         
-        // Reschedule using the SAME ID and the new time
         do {
-            try await scheduleInAlarmKit(id: id, time: newTime, label: existingAlarm.label)
-            print("Successfully snoozed and rescheduled alarm \(id) for \(minutesToAdd) minutes.")
+            try await scheduleInAlarmKit(id: alarm.id, time: newTime, label: alarm.label)
+            print("Successfully snoozed and rescheduled alarm.")
         } catch {
-            print("Failed to reschedule snoozed alarm in AlarmKit: \(error)")
+            print("Failed to reschedule snoozed alarm: \(error)")
         }
     }
     

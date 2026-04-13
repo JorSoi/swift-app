@@ -7,21 +7,25 @@
 
 
 import SwiftUI
+import SwiftData
 
 // The list of all alarms
 struct AlarmListView : View {
-    @State private var viewModel = AlarmViewModel.shared
+    @Query(sort: \Alarm.time) private var alarms: [Alarm]
+    @Environment(\.modelContext) private var context
+    
+    private var viewModel = AlarmViewModel.shared
     @State private var isPresentingNewAlarm: Bool = false
     
     var body: some View {
         NavigationStack {
             Group {
-                if viewModel.alarms.isEmpty {
+                if alarms.isEmpty {
                     VStack(spacing: 20) {
                         Text("No alarms set.")
                             .foregroundColor(.secondary)
-                            
-                     
+                        
+                        
                         Button(action: {
                             isPresentingNewAlarm = true
                         }) {
@@ -33,10 +37,12 @@ struct AlarmListView : View {
                     }
                 } else {
                     List {
-                        ForEach($viewModel.alarms) { $alarm in
-                            AlarmRowView(alarm: $alarm)
+                        ForEach(alarms) { alarm in
+                            AlarmRowView(alarm: alarm)
                         }
-                        .onDelete(perform: viewModel.deleteAlarm)
+                        .onDelete { indexSet in
+                            viewModel.deleteAlarm(at: indexSet, from: alarms, context: context)
+                        }
                     }
                 }
             }

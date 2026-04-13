@@ -9,7 +9,7 @@ import SwiftUI
 
 // Represents a single row within the FriendList
 struct FriendRowView: View {
-    @Binding var friend: Friend
+    @Bindable var friend: Friend
     
     var body: some View {
         HStack(spacing: 16) {

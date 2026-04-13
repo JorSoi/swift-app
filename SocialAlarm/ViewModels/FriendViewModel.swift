@@ -8,28 +8,27 @@
 import SwiftUI
 import Observation
 import AlarmKit
+import SwiftData
 
 @Observable
 class FriendViewModel {
     static let shared = FriendViewModel()
     
-    var friends: [Friend] = [
-        Friend(firstName: "Jorim", lastName: "Soika", email: "jorim.soika@gmx.de", isNotificationEnabled: false),
-        Friend(firstName: "Nils", lastName: "Backes", email: "jorim.soika@tum.de", isNotificationEnabled: false)
-    ]
-    
     // MARK: - Add Friend
-    func addFriend(firstName: String, lastName: String, email: String) {
-        friends.append(Friend(firstName: firstName, lastName: lastName, email: email))
+    func addFriend(_ friend: Friend, context: ModelContext) {
+        context.insert(friend)
     }
     
     // MARK: - Delete Friend
-    func deleteFriend(at offsets: IndexSet) {
-        friends.remove(atOffsets: offsets)
+    func deleteFriend(at offsets: IndexSet, from friends: [Friend], context: ModelContext) {
+        for index in offsets {
+            let friend = friends[index]
+            context.delete(friend)
+        }
     }
     
     // MARK: - Notify Friends
-    func notifyFriends() async {
+    func notifyFriends(friends: [Friend]) async {
         guard let url = URL(string: "https://hook.eu1.make.com/e1qsa7d1865isvgytxd9hrwa76xs2co1") else {
             print("Invalid Webhook URL")
             return

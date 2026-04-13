@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct SocialAlarmApp: App {
@@ -11,5 +12,6 @@ struct SocialAlarmApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [Alarm.self, Friend.self])
     }
 }

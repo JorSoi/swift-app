@@ -10,9 +10,9 @@ import AlarmKit
 
 // The configuration form allowing the user to setup an alarm
 struct AlarmSheetView : View {
-    @Environment(\.dismiss) var dismiss
-        
+        @Environment(\.dismiss) var dismiss
         @State private var viewModel = AlarmViewModel.shared
+        @Environment(\.modelContext) private var context
         
         @State private var selectedTime = Date()
         @State private var alarmLabel = ""
@@ -52,7 +52,7 @@ struct AlarmSheetView : View {
                     Button(action: {
                         Task {
                             do {
-                                try await viewModel.createAlarm(time: selectedTime, label: alarmLabel)
+                                try await viewModel.createAlarm(time: selectedTime, label: alarmLabel, context: context)
                                 dismiss()
                             } catch {
                                 print("Failed to schedule alarm: \(error)")
