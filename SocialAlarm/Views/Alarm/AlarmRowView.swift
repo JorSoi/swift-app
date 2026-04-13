@@ -16,7 +16,7 @@ struct AlarmRowView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(alarm.time, style: .time)
                     .font(.largeTitle)
-                Text(alarm.label)
+                Text(alarm.label.isEmpty ? "Alarm" : alarm.label)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
