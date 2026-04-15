@@ -15,7 +15,7 @@ struct AlarmListView : View {
     @Query(sort: \Alarm.time) private var alarms: [Alarm]
     @Environment(\.modelContext) private var context
     
-    private var viewModel = AlarmViewModel.shared
+    private var viewModel = AlarmService.shared
     @State private var isPresentingNewAlarm: Bool = false
     @State private var showSuccessToast: Bool = false
     

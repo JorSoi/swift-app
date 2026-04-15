@@ -41,14 +41,14 @@ struct SnoozeAlarmIntent: LiveActivityIntent {
                 let friends = try context.fetch(friendDescriptor)
                 
                 // Send notification to friends by passing the fetched array
-                await FriendViewModel.shared.notifyFriends(friends: friends)
+                await FriendService.shared.notifyFriends(friends: friends)
                 
                 // Fetch the specific alarm to snooze
                 let alarmDescriptor = FetchDescriptor<Alarm>(predicate: #Predicate { $0.id == originalUUID })
                 
                 if let alarm = try context.fetch(alarmDescriptor).first {
                     // Pass the fetched Alarm model to the async ViewModel function
-                    await AlarmViewModel.shared.snoozeAlarm(alarm, minutesToAdd: 1)
+                    await AlarmService.shared.snoozeAlarm(alarm, minutesToAdd: 1)
                     
                     // Force save the context
                     try context.save()

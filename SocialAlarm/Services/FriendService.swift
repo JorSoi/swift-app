@@ -12,8 +12,8 @@ import SwiftData
 import os
 
 @Observable
-class FriendViewModel {
-    static let shared = FriendViewModel()
+class FriendService {
+    static let shared = FriendService()
     
     // MARK: - Add Friend
     func addFriend(_ friend: Friend, context: ModelContext) {

@@ -42,7 +42,7 @@ struct StopAlarmIntent: LiveActivityIntent {
                 
                 if let alarm = try context.fetch(descriptor).first {
                     // 3. Pass the fetched Alarm model to your ViewModel
-                    AlarmViewModel.shared.deactivateAlarm(alarm)
+                    AlarmService.shared.deactivateAlarm(alarm)
                     
                     // Save updated UI
                     try context.save()

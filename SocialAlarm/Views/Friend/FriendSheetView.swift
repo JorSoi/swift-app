@@ -12,7 +12,7 @@ import AlarmKit
 struct FriendSheetView : View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) private var context
-    @State private var viewModel = FriendViewModel.shared
+    @State private var viewModel = FriendService.shared
 
     let friends: [Friend]
     @Binding var showToast: Bool

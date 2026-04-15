@@ -12,7 +12,7 @@ import os
 // The configuration form allowing the user to setup an alarm
 struct AlarmSheetView : View {
     @Environment(\.dismiss) var dismiss
-    @State private var viewModel = AlarmViewModel.shared
+    @State private var viewModel = AlarmService.shared
     @Environment(\.modelContext) private var context
     
     @Binding var showToast: Bool

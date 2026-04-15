@@ -14,7 +14,7 @@ struct FriendListView : View {
     @Query private var friends: [Friend]
     @Environment(\.modelContext) private var context
     
-    private var viewModel = FriendViewModel.shared
+    private var viewModel = FriendService.shared
     @State private var isPresentingNewFriend: Bool = false
     @State private var showSuccessToast: Bool = false
     

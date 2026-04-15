@@ -12,8 +12,8 @@ import SwiftData
 import os
 
 @Observable
-class AlarmViewModel {
-    static let shared = AlarmViewModel()
+class AlarmService {
+    static let shared = AlarmService()
     
     // MARK: - Deactivate Alarm
     @MainActor

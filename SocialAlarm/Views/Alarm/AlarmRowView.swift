@@ -24,9 +24,9 @@ struct AlarmRowView: View {
         .padding(.vertical, 10)
         .onChange(of: alarm.isActive) {_, newValue in
             if newValue == false {
-                AlarmViewModel.shared.deactivateAlarm(alarm)
+                AlarmService.shared.deactivateAlarm(alarm)
             } else {
-                AlarmViewModel.shared.reactivateAlarm(alarm)
+                AlarmService.shared.reactivateAlarm(alarm)
             }
         }
     }
