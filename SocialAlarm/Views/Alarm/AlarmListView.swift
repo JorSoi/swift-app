@@ -8,14 +8,16 @@
 
 import SwiftUI
 import SwiftData
+import AlertToast
 
 // The list of all alarms
 struct AlarmListView : View {
     @Query(sort: \Alarm.time) private var alarms: [Alarm]
     @Environment(\.modelContext) private var context
     
-    private var viewModel = AlarmViewModel.shared
+    private var viewModel = AlarmService.shared
     @State private var isPresentingNewAlarm: Bool = false
+    @State private var showSuccessToast: Bool = false
     
     var body: some View {
         NavigationStack {
@@ -59,11 +61,18 @@ struct AlarmListView : View {
                 }
             }
             .sheet(isPresented: $isPresentingNewAlarm) {
-                AlarmSheetView()
+                AlarmSheetView(showToast: $showSuccessToast)
+            }
+            .toast(isPresenting: $showSuccessToast) {
+                AlertToast(
+                    displayMode: .hud,
+                    type: .complete(.green),
+                    title: "Alarm Added!"
+                )
             }
         }
     }
 }
 #Preview {
-    ContentView()
+    AlarmListView()
 }

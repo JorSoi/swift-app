@@ -9,10 +9,11 @@ import SwiftUI
 import Observation
 import AlarmKit
 import SwiftData
+import os
 
 @Observable
-class AlarmViewModel {
-    static let shared = AlarmViewModel()
+class AlarmService {
+    static let shared = AlarmService()
     
     // MARK: - Deactivate Alarm
     @MainActor
@@ -22,11 +23,11 @@ class AlarmViewModel {
         
         do {
             try AlarmManager.shared.cancel(id: alarm.id)
-            print("Successfully canceled system schedule for \(alarm.id)")
+            Logger.shared.info("Successfully canceled system schedule for \(alarm.id)")
         } catch let error as NSError where error.domain == "com.apple.AlarmKit.Alarm" && error.code == 0 {
-            print("System schedule already cleared by intent. All good.")
+            Logger.shared.info("System schedule already cleared by intent. All good.")
         } catch {
-            print("CRITICAL: Failed to cancel alarm: \(error)")
+            Logger.shared.critical("CRITICAL: Failed to cancel alarm: \(error)")
             
             // Reset Alarm on error
             alarm.isActive = true
@@ -44,9 +45,9 @@ class AlarmViewModel {
                     label: alarm.label
                 )
                 alarm.isActive = true
-                print("Successfully reactivated alarm \(alarm.id) in AlarmKit")
+                Logger.shared.info("Successfully reactivated alarm \(alarm.id) in AlarmKit")
             } catch {
-                print("Failed to reactivate alarm in AlarmKit: \(error)")
+                Logger.shared.error("Failed to reactivate alarm in AlarmKit: \(error)")
                 
                 // Update Alarm
                 alarm.isActive = false
@@ -86,14 +87,14 @@ class AlarmViewModel {
         do {
             try AlarmManager.shared.cancel(id: alarm.id)
         } catch {
-            print("Failed to cancel original alarm schedule: \(error)")
+            Logger.shared.error("Failed to cancel original alarm schedule: \(error)")
         }
         
         do {
             try await scheduleInAlarmKit(id: alarm.id, time: newTime, label: alarm.label)
-            print("Successfully snoozed and rescheduled alarm.")
+            Logger.shared.info("Successfully snoozed and rescheduled alarm.")
         } catch {
-            print("Failed to reschedule snoozed alarm: \(error)")
+            Logger.shared.info("Failed to reschedule snoozed alarm: \(error)")
         }
     }
     
@@ -131,6 +132,6 @@ class AlarmViewModel {
         )
         
         _ = try await AlarmManager.shared.schedule(id: id, configuration: config)
-        print("Alarm scheduled for \(hour):\(String(format: "%02d", minute)) with label '\(label)'")
+        Logger.shared.info("Alarm scheduled for \(hour):\(String(format: "%02d", minute)) with label '\(label)'")
     }
 }

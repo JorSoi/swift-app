@@ -7,14 +7,16 @@
 
 import SwiftUI
 import SwiftData
+import AlertToast
 
 // The list of all friends
 struct FriendListView : View {
     @Query private var friends: [Friend]
     @Environment(\.modelContext) private var context
     
-    private var viewModel = FriendViewModel.shared
+    private var viewModel = FriendService.shared
     @State private var isPresentingNewFriend: Bool = false
+    @State private var showSuccessToast: Bool = false
     
     var body: some View {
         NavigationStack {
@@ -61,11 +63,18 @@ struct FriendListView : View {
                 }
             }
             .sheet(isPresented: $isPresentingNewFriend) {
-                FriendSheetView(friends: friends)
+                FriendSheetView(friends: friends, showToast: $showSuccessToast)
+            }
+            .toast(isPresenting: $showSuccessToast) {
+                AlertToast(
+                    displayMode: .hud,
+                    type: .complete(.green),
+                    title: "Friend Added!"
+                )
             }
         }
     }
 }
 #Preview {
-    ContentView()
+    FriendListView()
 }

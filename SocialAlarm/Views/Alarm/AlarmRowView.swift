@@ -24,14 +24,18 @@ struct AlarmRowView: View {
         .padding(.vertical, 10)
         .onChange(of: alarm.isActive) {_, newValue in
             if newValue == false {
-                AlarmViewModel.shared.deactivateAlarm(alarm)
+                AlarmService.shared.deactivateAlarm(alarm)
             } else {
-                AlarmViewModel.shared.reactivateAlarm(alarm)
+                AlarmService.shared.reactivateAlarm(alarm)
             }
         }
     }
 }
 
 #Preview {
-    ContentView()
+    let mockAlarm = Alarm(time: Date(), label: "Gym Session", isActive: true)
+    
+    return AlarmRowView(alarm: mockAlarm)
+        .padding()
+        .modelContainer(for: Alarm.self, inMemory: true)
 }

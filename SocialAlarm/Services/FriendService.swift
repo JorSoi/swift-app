@@ -9,10 +9,11 @@ import SwiftUI
 import Observation
 import AlarmKit
 import SwiftData
+import os
 
 @Observable
-class FriendViewModel {
-    static let shared = FriendViewModel()
+class FriendService {
+    static let shared = FriendService()
     
     // MARK: - Add Friend
     func addFriend(_ friend: Friend, context: ModelContext) {
@@ -30,7 +31,7 @@ class FriendViewModel {
     // MARK: - Notify Friends
     func notifyFriends(friends: [Friend]) async {
         guard let url = URL(string: "https://hook.eu1.make.com/e1qsa7d1865isvgytxd9hrwa76xs2co1") else {
-            print("Invalid Webhook URL")
+            Logger.shared.error("Invalid Webhook URL")
             return
         }
         
@@ -49,12 +50,12 @@ class FriendViewModel {
             // Check for a successful HTTP status code
             if let httpResponse = response as? HTTPURLResponse,
                (200...299).contains(httpResponse.statusCode) {
-                print("Successfully sent friends payload to Make!")
+                Logger.shared.info("Successfully sent friends payload to Make!")
             } else {
-                print("Webhook request failed. Server responded with an error.")
+                Logger.shared.error("Webhook request failed. Server responded with an error.")
             }
         } catch {
-            print("Error sending webhook request: \(error.localizedDescription)")
+            Logger.shared.error("Error sending webhook request: \(error.localizedDescription)")
         }
     }
 }

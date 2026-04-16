@@ -6,39 +6,39 @@
   "nodes": [
     {
       "id": "3090642f-662e-4555-907b-0cd8c7e8594c",
-      "width": 750,
-      "height": 530,
+      "width": 900,
+      "height": 550,
       "type": "componentSubsystem",
       "position": {
-        "x": 300,
-        "y": 180
+        "x": 830,
+        "y": 250
       },
       "data": {
         "name": "Client",
         "isComponentSubsystemHeaderShown": true
       },
       "measured": {
-        "width": 750,
-        "height": 530
+        "width": 900,
+        "height": 550
       }
     },
     {
       "id": "821d3c94-ed1f-406e-9eed-d1004444209a",
-      "width": 170,
-      "height": 110,
+      "width": 180,
+      "height": 120,
       "type": "component",
       "position": {
-        "x": 540,
-        "y": 100
+        "x": 50,
+        "y": 130
       },
       "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
       "data": {
-        "name": "AlarmsManager",
+        "name": "AlarmService",
         "isComponentHeaderShown": true
       },
       "measured": {
-        "width": 170,
-        "height": 110
+        "width": 180,
+        "height": 120
       }
     },
     {
@@ -47,12 +47,12 @@
       "height": 120,
       "type": "component",
       "position": {
-        "x": 530,
-        "y": 340
+        "x": 50,
+        "y": 320
       },
       "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
       "data": {
-        "name": "FriendsManager",
+        "name": "FriendService",
         "isComponentHeaderShown": true
       },
       "measured": {
@@ -66,33 +66,16 @@
       "height": 30,
       "type": "componentInterface",
       "position": {
-        "x": 1180,
-        "y": 430
+        "x": 430,
+        "y": 260
       },
+      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
       "data": {
-        "name": "StorageService"
+        "name": "SwiftData"
       },
       "measured": {
         "width": 30,
         "height": 30
-      }
-    },
-    {
-      "id": "0b2f8acd-863b-43f9-bf50-3e4ca1ba9296",
-      "width": 400,
-      "height": 530,
-      "type": "componentSubsystem",
-      "position": {
-        "x": 1360,
-        "y": 180
-      },
-      "data": {
-        "name": "Server",
-        "isComponentSubsystemHeaderShown": true
-      },
-      "measured": {
-        "width": 400,
-        "height": 530
       }
     },
     {
@@ -101,12 +84,12 @@
       "height": 120,
       "type": "component",
       "position": {
-        "x": 120,
-        "y": 110
+        "x": 670,
+        "y": 130
       },
-      "parentId": "0b2f8acd-863b-43f9-bf50-3e4ca1ba9296",
+      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
       "data": {
-        "name": "AlarmsStore",
+        "name": "Alarms",
         "isComponentHeaderShown": true
       },
       "measured": {
@@ -115,72 +98,17 @@
       }
     },
     {
-      "id": "27661281-21db-45c7-8e34-921e665d70d7",
-      "width": 30,
-      "height": 30,
-      "type": "componentInterface",
-      "position": {
-        "x": 90,
-        "y": 340
-      },
-      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
-      "data": {
-        "name": "FriendsService"
-      },
-      "measured": {
-        "width": 30,
-        "height": 30
-      }
-    },
-    {
-      "id": "583b433f-9131-4f14-9cc8-344570cc4e21",
-      "width": 170,
-      "height": 110,
-      "type": "component",
-      "position": {
-        "x": 20,
-        "y": 100
-      },
-      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
-      "data": {
-        "name": "NotificationsManager",
-        "isComponentHeaderShown": true
-      },
-      "measured": {
-        "width": 170,
-        "height": 110
-      }
-    },
-    {
-      "id": "19ab510e-996f-4af6-b29a-e2ab54d95265",
-      "width": 30,
-      "height": 30,
-      "type": "componentInterface",
-      "position": {
-        "x": 300,
-        "y": 140
-      },
-      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
-      "data": {
-        "name": "NotificationsService"
-      },
-      "measured": {
-        "width": 30,
-        "height": 30
-      }
-    },
-    {
       "id": "49b1e9bc-9371-43b6-805e-e4bfe55e47f6",
       "width": 180,
       "height": 120,
       "type": "component",
       "position": {
-        "x": 120,
-        "y": 270
+        "x": 670,
+        "y": 320
       },
-      "parentId": "0b2f8acd-863b-43f9-bf50-3e4ca1ba9296",
+      "parentId": "3090642f-662e-4555-907b-0cd8c7e8594c",
       "data": {
-        "name": "FriendsStore",
+        "name": "Friends",
         "isComponentHeaderShown": true
       },
       "measured": {

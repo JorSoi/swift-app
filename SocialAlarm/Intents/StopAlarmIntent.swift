@@ -9,6 +9,7 @@ import AppIntents
 import AlarmKit
 import Foundation
 import SwiftData
+import os
 
 struct StopAlarmIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Stop Alarm"
@@ -24,10 +25,8 @@ struct StopAlarmIntent: LiveActivityIntent {
     }
     
     func perform() async throws -> some IntentResult {
-        print("Executing stop intent for alarm: \(alarmID)")
-        
         guard let originalUUID = UUID(uuidString: alarmID) else {
-            print("Invalid Alarm ID")
+            Logger.shared.error("Invalid Alarm ID")
             return .result()
         }
         
@@ -43,16 +42,16 @@ struct StopAlarmIntent: LiveActivityIntent {
                 
                 if let alarm = try context.fetch(descriptor).first {
                     // 3. Pass the fetched Alarm model to your ViewModel
-                    AlarmViewModel.shared.deactivateAlarm(alarm)
+                    AlarmService.shared.deactivateAlarm(alarm)
                     
                     // Save updated UI
                     try context.save()
-                    print("Successfully deactivated and updated SwiftData for \(originalUUID)")
+                    Logger.shared.info("Successfully deactivated and updated SwiftData for \(originalUUID)")
                 } else {
-                    print("CRITICAL: Alarm not found in SwiftData.")
+                    Logger.shared.critical("CRITICAL: Alarm not found in SwiftData.")
                 }
             } catch {
-                print("Failed to access SwiftData or fetch alarm: \(error)")
+                Logger.shared.error("Failed to access SwiftData or fetch alarm: \(error)")
             }
         }
         

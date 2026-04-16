@@ -9,6 +9,7 @@ import AppIntents
 import AlarmKit
 import Foundation
 import SwiftData
+import os
 
 struct SnoozeAlarmIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Snooze Alarm"
@@ -24,10 +25,8 @@ struct SnoozeAlarmIntent: LiveActivityIntent {
     }
     
     func perform() async throws -> some IntentResult {
-        print("Executing SnoozeIntent for alarm: \(alarmID)")
-        
         guard let originalUUID = UUID(uuidString: alarmID) else {
-            print("Invalid Alarm ID")
+            Logger.shared.error("Invalid Alarm ID")
             return .result()
         }
         
@@ -42,23 +41,23 @@ struct SnoozeAlarmIntent: LiveActivityIntent {
                 let friends = try context.fetch(friendDescriptor)
                 
                 // Send notification to friends by passing the fetched array
-                await FriendViewModel.shared.notifyFriends(friends: friends)
+                await FriendService.shared.notifyFriends(friends: friends)
                 
                 // Fetch the specific alarm to snooze
                 let alarmDescriptor = FetchDescriptor<Alarm>(predicate: #Predicate { $0.id == originalUUID })
                 
                 if let alarm = try context.fetch(alarmDescriptor).first {
                     // Pass the fetched Alarm model to the async ViewModel function
-                    await AlarmViewModel.shared.snoozeAlarm(alarm, minutesToAdd: 1)
+                    await AlarmService.shared.snoozeAlarm(alarm, minutesToAdd: 1)
                     
                     // Force save the context
                     try context.save()
-                    print("Successfully snoozed and updated SwiftData for \(originalUUID)")
+                    Logger.shared.info("Successfully snoozed and updated SwiftData for \(originalUUID)")
                 } else {
-                    print("CRITICAL: Alarm not found in SwiftData.")
+                    Logger.shared.critical("CRITICAL: Alarm not found in SwiftData.")
                 }
             } catch {
-                print("Failed to access SwiftData or fetch data: \(error)")
+                Logger.shared.error("Failed to access SwiftData or fetch data: \(error)")
             }
         }.value
         
